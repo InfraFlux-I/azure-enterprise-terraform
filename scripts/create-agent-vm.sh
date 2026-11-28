@@ -35,6 +35,7 @@ az group show \
 
 echo "Creating Azure DevOps agent VM..."
 
+
 az vm create \
     --resource-group "$AZURE_RESOURCE_GROUP" \
     --name "$AGENT_VM_NAME" \
@@ -44,8 +45,11 @@ az vm create \
     --admin-username "$AGENT_ADMIN_USERNAME" \
     --generate-ssh-keys \
     --public-ip-sku Standard \
+    --storage-sku Standard_LRS \
+    --os-disk-size-gb 30 \
     --nsg-rule NONE \
     --output table
+
 
 # Retrieve public IP
 PUBLIC_IP=$(az vm show \
